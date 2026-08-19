@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Order — Mrs. V's Vittles</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div id="bg-image"></div>
+
+  <div class="cart-page">
+    <a href="index.html" class="back-link-pill">&larr; Back to shop</a>
+
+    <div class="cart-card">
+      <img class="product-image" src="assets/product.png" alt="Product photo">
+      <p class="product-name" id="product-name-display"></p>
+
+      <div class="qty-control">
+        <button type="button" id="qty-minus" aria-label="Decrease quantity">&minus;</button>
+        <span id="qty-value">1</span>
+        <button type="button" id="qty-plus" aria-label="Increase quantity">+</button>
+      </div>
+
+      <div class="price-line">Total: $<span id="total-price">0.00</span></div>
+
+      <form id="order-form">
+        <div class="name-row">
+          <input type="text" name="firstName" id="first-name-input" placeholder="First name" required>
+          <input type="text" name="lastName" id="last-name-input" placeholder="Last name" required>
+        </div>
+        <input type="text" name="location" id="location-input" placeholder="Location (drop-off / pickup)" required>
+        <input type="text" name="note" id="note-input" placeholder="Delivery note — optional, one sentence" maxlength="160">
+
+        <div class="payment-select" role="group" aria-label="Payment method">
+          <label class="pm-option">
+            <input type="checkbox" id="pm-cashapp" data-method="cashapp">
+            <span>Cash App</span>
+          </label>
+          <label class="pm-option">
+            <input type="checkbox" id="pm-paypal" data-method="paypal">
+            <span>PayPal</span>
+          </label>
+        </div>
+        <p id="payment-select-error" class="order-error hidden">Check which payment method you'll use.</p>
+
+        <div id="cashapp-info" class="payment-info hidden">
+          <p>Send <strong id="cashapp-amount"></strong> to <span id="cashtag-display"></span></p>
+          <img class="qr" id="cashapp-qr-img" src="" alt="Cash App QR code — scan to pay, amount pre-filled">
+        </div>
+        <div id="paypal-info" class="payment-info hidden">
+          <p>Send <strong id="paypal-amount"></strong> via PayPal</p>
+          <a id="paypal-link" href="#" target="_blank" rel="noopener">Pay with PayPal</a>
+        </div>
+
+        <input type="hidden" name="paymentMethod" id="payment-method-input" value="">
+        <input type="hidden" name="quantity" id="quantity-input" value="1">
+
+        <button type="submit" id="submit-order">Place Order</button>
+        <p id="order-error" class="order-error hidden"></p>
+      </form>
+
+      <div id="order-confirmation" class="hidden">
+        <p>Order received.</p>
+        <p class="sub">Send payment using the details above — your order is matched once payment is confirmed.</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="assets/qrcode-lib.js"></script>
+  <script src="assets/qrcode-utf8.js"></script>
+  <script src="config.js"></script>
+  <script src="cart.js"></script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reviews — Shop</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div class="reviews-page">
+    <a href="index.html" class="back-link">&larr; Back to shop</a>
+    <h1>Reviews &amp; Comments</h1>
+    <p id="reviews-summary" class="review-empty">Loading…</p>
+
+    <div id="reviews-list"></div>
+
+    <form id="review-form">
+      <input type="text" id="review-name" placeholder="Name" maxlength="80" required>
+
+      <div class="star-rating" id="star-rating" role="radiogroup" aria-label="Star rating (optional)">
+        <button type="button" class="star-btn" data-value="1" aria-label="1 star">&#9733;</button>
+        <button type="button" class="star-btn" data-value="2" aria-label="2 stars">&#9733;</button>
+        <button type="button" class="star-btn" data-value="3" aria-label="3 stars">&#9733;</button>
+        <button type="button" class="star-btn" data-value="4" aria-label="4 stars">&#9733;</button>
+        <button type="button" class="star-btn" data-value="5" aria-label="5 stars">&#9733;</button>
+        <span class="star-rating-label" id="star-rating-label">No rating (optional)</span>
+      </div>
+      <input type="hidden" id="review-rating" value="">
+
+      <textarea id="review-comment" placeholder="Your comment" maxlength="500" required></textarea>
+      <button type="submit" id="review-submit">Post Review</button>
+      <p id="review-error" class="order-error hidden"></p>
+    </form>
+  </div>
+
+  <footer class="site-footer">
+    <a href="reviews.html" class="reviews-link">Reviews</a>
+    <a href="about.html" class="reviews-link">About Me</a>
+  </footer>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="config.js"></script>
+  <script src="reviews.js"></script>
+</body>
+</html>
