@@ -1,0 +1,12 @@
+:root {
+  --cart-icon-top: 47.5%;
+  --cart-icon-left: 49.5%;
+}
+
+#cart-icon {
+  width: min(40vw, 150px);
+}
+
+.header-arc-text {
+  transform: translateX(-3.4%);
+}

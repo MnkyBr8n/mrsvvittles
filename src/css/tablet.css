@@ -1,0 +1,11 @@
+#bg-image {
+  background-position: center center;
+}
+
+:root {
+  --cart-icon-top: 47.5%;
+  --cart-icon-left: 48.5%;
+
+  --reviews-icon-top: 62.25%;
+  --reviews-icon-left: 28.75%;
+}
